@@ -22,10 +22,10 @@
 
   <link rel="icon" href="assets/img/favicon.png">
 
-  <!-- Fontes do modelo "Corporativo" -->
+  <!-- Fontes do modelo "Editorial" -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/efeitos.css">
@@ -62,7 +62,7 @@
   </script>
   <!-- FAQPage: só depois que as respostas do FAQ forem confirmadas (texto idêntico ao da página). -->
 </head>
-<body class="modelo-corporativo">
+<body class="modelo-editorial">
 
   <header class="nav" id="topo" data-autohide>
     <a href="#inicio" class="nav__brand" aria-label="Raízes Imóveis - início">
@@ -72,138 +72,118 @@
     <nav class="nav__pill" aria-label="Menu principal">
       <a href="#inicio" class="is-active">Início</a>
       <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#contato">Contato</a>
-      <a href="#faq">Dúvidas</a>
     </nav>
     <a class="btn btn--accent nav__cta" href="https://wa.me/5515999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ra%C3%ADzes%20Im%C3%B3veis%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel" target="_blank" rel="noopener" data-c="1">WhatsApp</a>
   </header>
 
   <main>
-    <section class="hero hero--centro has-bg" id="inicio">
-      <div class="bg-aurora" aria-hidden="true"></div><div class="bg-dots" aria-hidden="true"></div>
+    <section class="hero hero--mosaico" id="inicio">
       <div class="hero__inner">
         <div class="hero__text">
           <span class="tag hero__in" style="--d:.05s" data-c="2"><i></i>Compra, venda e locação</span>
           <h1 class="hero__title">
             <span class="hero__in" style="--d:0.15s" data-c="3">Seu próximo</span>
             <span class="hero__in" style="--d:0.25s" data-c="4">endereço</span>
-            <span class="hero__in" style="--d:0.35s" data-c="5"><span class="underline-draw">em Cerquilho.</span></span>
+            <em class="serif serif--shine hero__in" style="--d:0.35s" data-c="5">em Cerquilho.</em>
           </h1>
           <p class="hero__sub hero__in" style="--d:.5s" data-c="6">Casas, apartamentos e terrenos para <strong>comprar, vender ou alugar</strong> em Cerquilho e região, com atendimento de quem conhece cada bairro.</p>
           <div class="hero__ctas hero__in" style="--d:.62s">
             <a class="btn btn--accent btn--lg" href="https://wa.me/5515999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ra%C3%ADzes%20Im%C3%B3veis%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel" target="_blank" rel="noopener" data-c="7">Falar com um corretor</a>
-            <a class="btn btn--ghost btn--lg" href="#servicos" data-c="8">Ver serviços <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost btn--lg" href="#servicos" data-c="8">Ver imóveis <span aria-hidden="true">→</span></a>
           </div>
         </div>
+        <div class="bento">
+          <div class="photo bento__a" style="--d:.3s" data-label="hero.jpg"><img src="assets/img/hero.jpg" alt="Raízes Imóveis, Imobiliária em Cerquilho" width="720" height="900" fetchpriority="high" onerror="this.remove()" data-a="2"></div>
+          <div class="bento__ico bento__b" style="--d:.42s" aria-hidden="true"><!-- TROCAR: símbolo da marca em SVG --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+          <div class="bento__ico bento__ico--soft bento__c" style="--d:.5s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/></svg></div>
+          <div class="photo bento__d" style="--d:.58s" data-label="local.jpg"><img src="assets/img/local.jpg" alt="Ilustração de casa térrea com jardim" onerror="this.remove()" data-a="3"></div>
+          <div class="bento__info bento__e" style="--d:.66s"><strong data-c="9">Casas, apartamentos e terrenos</strong><span data-c="10">Cerquilho, Tietê e região</span></div>
+        </div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Casas</span><b>✦</b><span>Apartamentos</span><b>✦</b><span>Terrenos</span><b>✦</b><span>Chácaras</span><b>✦</b><span>Locação</span><b>✦</b><span>Avaliação gratuita</span><b>✦</b>
-        <span>Casas</span><b>✦</b><span>Apartamentos</span><b>✦</b><span>Terrenos</span><b>✦</b><span>Chácaras</span><b>✦</b><span>Locação</span><b>✦</b><span>Avaliação gratuita</span><b>✦</b>
+    <section class="section manifesto">
+      <div class="container">
+        <span class="tag reveal" data-c="11"><i></i>No que acreditamos</span>
+        <p class="text-reveal" data-c="12">Casa não é metro quadrado. É onde a vida acontece. Por isso a gente não empurra imóvel: escuta o que você precisa, mostra só o que faz sentido e cuida da papelada até a chave estar na sua mão.</p>
       </div>
-    </div>
+    </section>
 
     <section class="section services" id="servicos">
-      <div class="container">
-        <div class="section__head">
-          <span class="tag reveal" data-c="9"><i></i>Serviços</span>
-          <h2 class="h2 reveal" data-c="10">Tudo o que você precisa <em class="serif">para mudar de casa.</em></h2>
-          <p class="lead reveal" data-c="11">Do primeiro anúncio até a chave na mão, cuidamos de cada etapa.</p>
+      <div class="container" style="text-align:center">
+        <div class="section__head" style="margin-inline:auto">
+          <span class="tag reveal" data-c="13"><i></i>O que fazemos</span>
+          <h2 class="h2 reveal" data-c="14">Para quem compra, vende <em class="serif">ou aluga.</em></h2>
         </div>
-        <!-- TROCAR: 3 ou 6 cards. Título = como o cliente busca no Google -->
-        <div class="cards hover-slide">
-          <article class="card reveal" style="--d:0s"><div class="card__icon" aria-hidden="true">01</div><h3 data-c="12">Comprar</h3><p data-c="13">Casas, apartamentos e terrenos em Cerquilho e região, filtrados pelo que cabe no seu bolso.</p></article>
-          <article class="card reveal" style="--d:0.08s"><div class="card__icon" aria-hidden="true">02</div><h3 data-c="14">Vender</h3><p data-c="15">Avaliação do preço certo, fotos profissionais e anúncio nos principais portais.</p></article>
-          <article class="card reveal" style="--d:0.16s"><div class="card__icon" aria-hidden="true">03</div><h3 data-c="16">Alugar</h3><p data-c="17">Locação residencial com contrato claro, vistoria com fotos e garantias flexíveis.</p></article>
-          <article class="card reveal" style="--d:0.24s"><div class="card__icon" aria-hidden="true">04</div><h3 data-c="18">Administrar</h3><p data-c="19">Para proprietários: cobrança, repasse mensal e manutenção acompanhada.</p></article>
-          <article class="card reveal" style="--d:0.32s"><div class="card__icon" aria-hidden="true">05</div><h3 data-c="20">Avaliar</h3><p data-c="21">Quanto vale o seu imóvel hoje? Avaliação gratuita, sem compromisso.</p></article>
-          <article class="card reveal" style="--d:0.4s"><div class="card__icon" aria-hidden="true">06</div><h3 data-c="22">Documentar</h3><p data-c="23">Certidões, escritura e financiamento organizados para você não se perder.</p></article>
+        <!-- TROCAR: 2 a 4 públicos/categorias (ex.: Empresas · Pessoa física · MEI; Almoço · Jantar · Bebidas) -->
+        <div class="tabs" data-tabs>
+          <div class="tabs__bar"><button data-c="15">Quero comprar</button><button data-c="16">Quero vender</button><button data-c="17">Quero alugar</button></div>
+          <div class="tabs__panel" style="margin-top:36px;text-align:left"><div class="cards"><article class="card"><h3 data-c="18">Busca sob medida</h3><p data-c="19">Você conta o bairro, o tamanho e o valor. A gente seleciona e manda só o que encaixa.</p></article><article class="card"><h3 data-c="20">Visitas no seu horário</h3><p data-c="21">Inclusive à noite e aos sábados, com o corretor junto.</p></article><article class="card"><h3 data-c="22">Financiamento</h3><p data-c="23">Simulação nos bancos e documentação organizada do começo ao fim.</p></article></div></div>
+          <div class="tabs__panel" hidden style="margin-top:36px;text-align:left"><div class="cards"><article class="card"><h3 data-c="24">Avaliação gratuita</h3><p data-c="25">O preço certo para vender rápido, com base nos imóveis vendidos na região.</p></article><article class="card"><h3 data-c="26">Fotos e anúncio</h3><p data-c="27">Fotos profissionais e anúncio nos principais portais.</p></article><article class="card"><h3 data-c="28">Negociação</h3><p data-c="29">A gente filtra os curiosos e traz propostas reais.</p></article></div></div>
+          <div class="tabs__panel" hidden style="margin-top:36px;text-align:left"><div class="cards"><article class="card"><h3 data-c="30">Contrato claro</h3><p data-c="31">Garantias flexíveis e tudo explicado antes de assinar.</p></article><article class="card"><h3 data-c="32">Vistoria com fotos</h3><p data-c="33">Entrada e saída registradas, sem discussão no fim do contrato.</p></article><article class="card"><h3 data-c="34">Administração</h3><p data-c="35">Para proprietários: cobrança, repasse e manutenção acompanhada.</p></article></div></div>
         </div>
       </div>
     </section>
 
-    <section class="section steps" id="como-funciona">
-      <div class="container">
-        <div class="section__head">
-          <span class="tag tag--light reveal" data-c="24"><i></i>Como funciona</span>
-          <h2 class="h2 reveal" data-c="25">Do primeiro contato <em class="serif">ao resultado.</em></h2>
-        </div>
-        <div class="timeline" data-timeline>
-          <div class="timeline__line"><span></span></div>
-          <div class="step reveal" style="--d:0s"><span class="step__dot"></span><span class="step__n">Passo 1</span><h3 data-c="26">Conversa</h3><p data-c="27">Você conta o que procura: bairro, tamanho, valor e prazo.</p></div>
-          <div class="step reveal" style="--d:.1s"><span class="step__dot"></span><span class="step__n">Passo 2</span><h3 data-c="28">Seleção</h3><p data-c="29">Separamos só os imóveis que fazem sentido e mandamos pelo WhatsApp.</p></div>
-          <div class="step reveal" style="--d:.2s"><span class="step__dot"></span><span class="step__n">Passo 3</span><h3 data-c="30">Visitas</h3><p data-c="31">Agendamos as visitas no horário que funciona para você.</p></div>
-          <div class="step reveal" style="--d:.3s"><span class="step__dot"></span><span class="step__n">Passo 4</span><h3 data-c="32">Chave na mão</h3><p data-c="33">Negociação, documentos e contrato até a mudança.</p></div>
+    <section class="hscroll" id="projetos" aria-label="Projetos">
+      <div class="hscroll__pin">
+        <div class="hscroll__track">
+          <div style="flex:none;width:min(420px,80vw);align-self:center"><span class="tag" data-c="36"><i></i>Em destaque</span><h2 class="h2" data-c="37">Imóveis <em class="serif">selecionados.</em></h2><p class="lead" data-c="38">Arraste para ver as opções da semana.</p></div>
+          <figure class="photo" style="flex:none;width:min(560px,80vw);height:min(440px,60vh);margin:0" data-label="projeto-1.jpg"><img src="assets/img/projeto-1.jpg" alt="Ilustração de casa térrea à venda" loading="lazy" onerror="this.remove()" data-a="4"></figure>
+          <figure class="photo" style="flex:none;width:min(420px,70vw);height:min(440px,60vh);margin:0" data-label="projeto-2.jpg"><img src="assets/img/projeto-2.jpg" alt="Ilustração de sobrado de dois andares" loading="lazy" onerror="this.remove()" data-a="5"></figure>
+          <figure class="photo" style="flex:none;width:min(560px,80vw);height:min(440px,60vh);margin:0" data-label="projeto-3.jpg"><img src="assets/img/projeto-3.jpg" alt="Ilustração de prédio de apartamentos" loading="lazy" onerror="this.remove()" data-a="6"></figure>
+          <figure class="photo" style="flex:none;width:min(420px,70vw);height:min(440px,60vh);margin:0" data-label="projeto-4.jpg"><img src="assets/img/projeto-4.jpg" alt="Ilustração de chácara com cerca e árvores" loading="lazy" onerror="this.remove()" data-a="7"></figure>
         </div>
       </div>
     </section>
 
-    <section class="section diffs">
-      <div class="container diffs__grid">
-        <div>
-          <span class="tag reveal" data-c="34"><i></i>Por que nós</span>
-          <h2 class="h2 reveal" data-c="35">Quem conhece a cidade <em class="serif">encontra mais rápido.</em></h2>
-          <p class="lead reveal" data-c="36">Somos de Cerquilho e atendemos como gostaríamos de ser atendidos.</p>
-          <a class="btn btn--accent btn--lg reveal" href="https://wa.me/5515999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ra%C3%ADzes%20Im%C3%B3veis%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel" target="_blank" rel="noopener" data-c="37">Falar com um corretor</a>
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section__head">
+          <span class="tag reveal" data-c="39"><i></i>Como funciona</span>
+          <h2 class="h2 reveal" data-c="40">Da primeira conversa <em class="serif">à chave na mão.</em></h2>
         </div>
-        <ul class="diffs__list">
-          <li class="reveal" style="--d:0s" data-c="38"><strong>Atendimento no WhatsApp.</strong> Resposta rápida, inclusive à noite.</li>
-          <li class="reveal" style="--d:.08s" data-c="39"><strong>Imóveis conferidos.</strong> Documentação checada antes do anúncio.</li>
-          <li class="reveal" style="--d:.16s" data-c="40"><strong>Sem pressão.</strong> Você decide no seu tempo.</li>
-          <li class="reveal" style="--d:.24s" data-c="41"><strong>CRECI ativo.</strong> Imobiliária registrada e corretores credenciados.</li>
-        </ul>
+        <div class="stack">
+          <div class="stack__card" style="min-height:260px;padding:clamp(28px,4vw,48px);border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);"><span class="tag" data-c="41"><i></i>Passo 01</span><h3 style="font-size:clamp(30px,3.6vw,48px);margin:16px 0 10px" data-c="42">A conversa</h3><p style="max-width:560px;color:var(--muted)" data-c="43">Você conta o que procura e quanto quer investir. Sem compromisso e pelo WhatsApp.</p></div>
+          <div class="stack__card" style="min-height:260px;padding:clamp(28px,4vw,48px);border-radius:var(--radius-lg);background:var(--accent-soft);border:1px solid var(--line);"><span class="tag" data-c="44"><i></i>Passo 02</span><h3 style="font-size:clamp(30px,3.6vw,48px);margin:16px 0 10px" data-c="45">As visitas</h3><p style="max-width:560px;color:var(--muted)" data-c="46">Separamos as melhores opções e agendamos as visitas no horário que funciona para você.</p></div>
+          <div class="stack__card" style="min-height:260px;padding:clamp(28px,4vw,48px);border-radius:var(--radius-lg);background:var(--contrast);color:#fff;"><span class="tag tag--light" data-c="47"><i></i>Passo 03</span><h3 style="font-size:clamp(30px,3.6vw,48px);margin:16px 0 10px" data-c="48">A chave</h3><p style="max-width:560px;color:rgba(255,255,255,.7)" data-c="49">Negociação, financiamento, contrato e escritura. Você só assina.</p></div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="contato">
       <div class="container contact__grid">
         <div>
-          <span class="tag reveal" data-c="42"><i></i>Contato</span>
-          <h2 class="h2 reveal" data-c="43">Vamos <em class="serif">conversar?</em></h2>
-          <p class="lead reveal" data-c="44">Preencha e a mensagem abre pronta no WhatsApp.</p>
+          <span class="tag reveal" data-c="50"><i></i>Fale com a gente</span>
+          <h2 class="h2 reveal" data-c="51">Conte o que <em class="serif">você procura.</em></h2>
+          <p class="lead reveal" data-c="52">Preencha e a mensagem abre pronta no WhatsApp.</p>
           <ul class="contact__list reveal">
-            <li><b>☏</b><span data-c="45">WhatsApp: (15) 99999-9999</span></li>
-            <li><b>@</b><span data-c="46">@raizesimoveis</span></li>
-            <li><b>⌖</b><span data-c="47">Cerquilho · SP</span></li>
+            <li><b>☏</b><span data-c="53">WhatsApp: (15) 99999-9999</span></li>
+            <li><b>@</b><span data-c="54">@raizesimoveis</span></li>
+            <li><b>⌖</b><span data-c="55">Cerquilho · SP</span></li>
           </ul>
         </div>
         <!-- Formulário sem servidor: monta a mensagem e abre o WhatsApp. Não guarda dados. -->
         <form class="form reveal" data-whatsapp="5515999999999">
           <label>Nome<input name="Nome" required autocomplete="name"></label>
           <label>Telefone<input name="Telefone" type="tel" autocomplete="tel"></label>
-          <label class="full">Assunto<select name="Assunto"><option data-c="48">Quero comprar</option><option data-c="49">Quero vender ou alugar meu imóvel</option><option data-c="50">Outro</option></select></label>
+          <label class="full">Assunto<select name="Assunto"><option data-c="56">Comprar um imóvel</option><option data-c="57">Vender ou alugar o meu imóvel</option><option data-c="58">Outro</option></select></label>
           <label class="full">Mensagem<textarea name="Mensagem" placeholder="Conte rapidamente o que você precisa"></textarea></label>
-          <button class="btn btn--accent btn--lg full" type="submit" data-ripple style="justify-content:center" data-c="51">Enviar pelo WhatsApp</button>
-          <small class="full" data-c="52">Ao enviar, você será levado ao WhatsApp com a mensagem pronta.</small>
+          <button class="btn btn--accent btn--lg full" type="submit" data-ripple style="justify-content:center" data-c="59">Enviar pelo WhatsApp</button>
+          <small class="full" data-c="60">Ao enviar, você será levado ao WhatsApp com a mensagem pronta.</small>
         </form>
-      </div>
-    </section>
-
-    <section class="section faq" id="faq">
-      <div class="container faq__grid">
-        <div>
-          <span class="tag reveal" data-c="53"><i></i>Dúvidas</span>
-          <h2 class="h2 reveal" data-c="54">Perguntas <em class="serif">frequentes.</em></h2>
-        </div>
-        <!-- TROCAR: 4 a 6 perguntas reais que o cliente recebe no WhatsApp -->
-        <div class="faq__list">
-          <details class="reveal"><summary data-c="55">Vocês atendem fora de Cerquilho?</summary><p data-c="56">Sim, atendemos Cerquilho, Tietê, Boituva, Laranjal Paulista e região.</p></details>
-          <details class="reveal"><summary data-c="57">A avaliação do meu imóvel é paga?</summary><p data-c="58">Não. A avaliação é gratuita e sem compromisso.</p></details>
-          <details class="reveal"><summary data-c="59">Vocês ajudam com financiamento?</summary><p data-c="60">Sim. Organizamos a documentação e acompanhamos a análise do banco.</p></details>
-          <details class="reveal"><summary data-c="61">Como agendo uma visita?</summary><p data-c="62">Pelo WhatsApp. Você escolhe o imóvel e o horário, e nós confirmamos.</p></details>
-        </div>
       </div>
     </section>
 
     <section class="final">
       <div class="container final__inner has-bg reveal reveal--scale">
-        <div class="bg-grid" aria-hidden="true" style="opacity:.35"></div>
-        <h2 class="final__title" data-c="63">Vamos encontrar <em class="serif">o seu lugar?</em></h2>
-        <p data-c="64">Conte o que você procura e receba as primeiras opções ainda hoje.</p>
-        <a class="btn btn--accent btn--lg" href="https://wa.me/5515999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ra%C3%ADzes%20Im%C3%B3veis%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel" target="_blank" rel="noopener" data-c="65">Falar com um corretor</a>
+        
+        <h2 class="final__title" data-c="61">Vamos encontrar <em class="serif">o seu lugar?</em></h2>
+        <p data-c="62">Conte o que você procura e receba as primeiras opções ainda hoje.</p>
+        <a class="btn btn--accent btn--lg" href="https://wa.me/5515999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ra%C3%ADzes%20Im%C3%B3veis%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel" target="_blank" rel="noopener" data-c="63">Falar com um corretor</a>
       </div>
     </section>
 

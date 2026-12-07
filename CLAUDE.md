@@ -5,8 +5,8 @@ Site de uma página feito com a skill **site-institucional**. Este arquivo guard
 ## Stack
 - HTML + CSS + JS puros. Sem framework, sem build.
 - `index.html` conteúdo e SEO · `css/style.css` visual (cores no `:root`, modelos no fim) · `css/efeitos.css` + `js/efeitos.js` efeitos · `js/main.js` movimento base · `assets/img/` imagens.
-- **Modelo:** Corporativo (`corporativo`) · **Nicho:** imobiliaria
-- **Seções (ordem):** hero-g-aurora, faixa, servicos, como-funciona, diferenciais, contato, faq, cta
+- **Modelo:** Editorial (`editorial`) · **Nicho:** imobiliaria
+- **Seções (ordem):** hero-f-mosaico, manifesto, servicos-abas, projetos, etapas, contato, cta
 - Para trocar modelo/seções: editar o `cliente.json` e remontar com `novo_site.py --forcar` (ATENÇÃO: perde os textos já escritos; prefira mover/copiar seções à mão a partir de `assets/template/secoes/` da skill).
 - Ver localmente: `python3 -m http.server 8000` → http://localhost:8000
 - Publicação: Vercel (pasta inteira, sem configuração de build). `vercel.json` já define cache.
@@ -28,7 +28,7 @@ Site de uma página feito com a skill **site-institucional**. Este arquivo guard
 - **Tom de voz:** Próximo e confiável, sem pressão de venda. Usar 'você'.
 - **WhatsApp:** 5515999999999 · **Instagram:** @raizesimoveis
 - **Domínio:** https://raizes-imoveis.vercel.app
-- **Estilo de banner:** hero-g-aurora
+- **Estilo de banner:** hero-f-mosaico
 
 ## Cores (da logo)
 - `--accent: #1F6B4F`
