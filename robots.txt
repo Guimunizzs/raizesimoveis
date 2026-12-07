@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raizes-imoveis.vercel.app/sitemap.xml

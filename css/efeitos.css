@@ -1,0 +1,284 @@
+/* =========================================================
+   EFEITOS: biblioteca opcional (inspirada em Magic UI, Aceternity,
+   React Bits e Animate UI, recriada em CSS/JS puro).
+   Catálogo, quando usar e código: references/efeitos.md
+   Demonstração ao vivo: assets/vitrine-efeitos.html
+   Tudo usa as variáveis de cor do style.css e respeita
+   "reduzir movimento". Use poucos por página (3 a 5).
+   ========================================================= */
+
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ---------------- TEXTOS ---------------- */
+
+/* Palavra que gira: <span class="rotate" data-rotate="sites|lojas|marcas">sites</span> */
+.rotate { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.rotate > span { grid-area: 1 / 1; transition: transform .7s var(--ease), opacity .7s var(--ease), filter .7s; }
+.rotate > span.is-out { transform: translateY(-105%); opacity: 0; filter: blur(4px); }
+.rotate > span.is-wait { transform: translateY(105%); opacity: 0; filter: blur(4px); }
+/* Com .serif/.text-aurora o degradê precisa ir em cada palavra (senão as palavras escondidas aparecem como "fantasma") */
+.rotate.serif, .rotate.text-aurora { background: none !important; -webkit-text-fill-color: currentColor; }
+.rotate.serif > span { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: .06em; }
+.rotate.text-aurora > span { background: linear-gradient(90deg, var(--accent-3), var(--accent-2), var(--accent), var(--accent-2), var(--accent-3)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: aurora-text 8s ease-in-out infinite alternate; }
+
+/* Digitando: <span data-type="Texto|Outro texto"></span> */
+[data-type]::after { content: ""; display: inline-block; width: .06em; height: .9em; margin-left: .06em; vertical-align: -.08em; background: currentColor; animation: caret 1s steps(1) infinite; }
+
+/* Palavras surgindo desfocadas, uma a uma: <h2 data-split>Texto do título</h2> */
+.split-w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(12px); transition: opacity .7s var(--ease), filter .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 60ms + var(--d, 0s)); }
+.is-in .split-w, .split-w.is-in { opacity: 1; filter: none; transform: none; }
+
+/* Texto que "acende" palavra por palavra conforme rola: <p class="text-reveal">...</p> */
+.text-reveal .tr-w { opacity: .16; transition: opacity .3s; }
+.text-reveal .tr-w.on { opacity: 1; }
+
+/* Degradê animado no texto (aurora): <span class="text-aurora">palavra</span> */
+.text-aurora {
+  background: linear-gradient(90deg, var(--accent-3), var(--accent-2), var(--accent), var(--accent-2), var(--accent-3));
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: aurora-text 8s ease-in-out infinite alternate;
+}
+
+/* Texto embaralhado que "decodifica" (tecnologia): <span data-scramble>TEXTO</span> */
+[data-scramble] { font-variant-numeric: tabular-nums; }
+
+/* Sublinhado que se desenha: <span class="underline-draw">palavra</span> */
+.underline-draw { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0% .12em; padding-bottom: .04em; transition: background-size .9s var(--ease) .3s; }
+.is-in .underline-draw, .hero .underline-draw { background-size: 100% .12em; }
+
+/* ---------------- FUNDOS ---------------- */
+/* Todos vão em um elemento position:relative; o fundo fica atrás do conteúdo.
+   Ex.: <section class="hero has-bg"><div class="bg-dots" aria-hidden="true"></div>...</section> */
+.has-bg { position: relative; isolation: isolate; }
+.has-bg > [class^="bg-"], .has-bg > [class*=" bg-"] { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.bg-dots { background-image: radial-gradient(color-mix(in srgb, var(--ink) 22%, transparent) 1.2px, transparent 1.4px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+.bg-grid { background-image: linear-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%); }
+
+/* Aurora: manchas de luz da cor da marca se movendo devagar */
+.bg-aurora { overflow: hidden; }
+.bg-aurora::before, .bg-aurora::after {
+  content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .38;
+  background: radial-gradient(circle, var(--accent-2), transparent 62%);
+  top: -25vmax; left: -10vmax; animation: aurora-a 18s ease-in-out infinite alternate;
+}
+.bg-aurora::after { background: radial-gradient(circle, var(--accent), transparent 62%); top: auto; left: auto; bottom: -30vmax; right: -15vmax; animation: aurora-b 22s ease-in-out infinite alternate; opacity: .3; }
+
+/* Grade retrô em perspectiva, andando (tecnologia, eventos) */
+.bg-retro { overflow: hidden; perspective: 260px; }
+.bg-retro::before {
+  content: ""; position: absolute; left: -50%; right: -50%; top: 45%; height: 140%;
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px);
+  background-size: 60px 60px; transform: rotateX(62deg); transform-origin: top; animation: retro 3.5s linear infinite;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent);
+}
+
+/* Holofote que segue o mouse (o JS atualiza --mx/--my) */
+.bg-spotlight { background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%); transition: background .1s; }
+
+/* Raios de luz vindos do topo */
+.bg-rays { overflow: hidden; }
+.bg-rays::before { content: ""; position: absolute; left: 50%; top: -30%; width: 140%; height: 120%; transform: translateX(-50%); background: conic-gradient(from 180deg at 50% 0%, transparent 38%, color-mix(in srgb, var(--accent-2) 30%, transparent) 44%, transparent 47%, color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 53%, color-mix(in srgb, var(--accent-2) 28%, transparent) 56%, transparent 62%); filter: blur(18px); animation: rays 9s ease-in-out infinite alternate; }
+
+/* Ondas concêntricas (atrás de um ícone, botão ou foto redonda) */
+.bg-ripple { display: grid; place-items: center; overflow: hidden; }
+.bg-ripple i { position: absolute; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 5%, transparent); width: calc(160px + var(--n) * 110px); aspect-ratio: 1; animation: ripple 3.4s ease-in-out infinite; animation-delay: calc(var(--n) * .18s); opacity: calc(1 - var(--n) * .14); }
+
+/* Granulado (textura sutil, dá acabamento "editorial") */
+.bg-noise { opacity: .07; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.tema-escuro .bg-noise { mix-blend-mode: screen; opacity: .05; }
+
+/* Meteoros (o JS cria os riscos): <div class="bg-meteors" data-meteors="14"></div> */
+.bg-meteors { overflow: hidden; }
+.meteor { position: absolute; top: -5%; width: 2px; height: 2px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 1px color-mix(in srgb, #fff 10%, transparent); transform: rotate(215deg); animation: meteor linear infinite; }
+.meteor::before { content: ""; position: absolute; top: 50%; width: 90px; height: 1px; transform: translateY(-50%); background: linear-gradient(90deg, var(--accent-2), transparent); }
+
+/* ---------------- CARTÕES E BORDAS ---------------- */
+
+/* Feixe de luz percorrendo a borda: class="border-beam" (use em 1 destaque: plano, card principal) */
+.border-beam { position: relative; }
+.border-beam::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 72%, var(--accent-2) 82%, var(--accent) 88%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin-ang 4.5s linear infinite;
+}
+/* Borda brilhante girando inteira */
+.shine-border { position: relative; }
+.shine-border::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; background: conic-gradient(from var(--ang), var(--accent-3), var(--accent-2), #fff8, var(--accent), var(--accent-3)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin-ang 6s linear infinite; }
+
+/* Holofote dentro do card seguindo o mouse: class="spot-card" (o JS atualiza --mx/--my) */
+.spot-card { position: relative; overflow: hidden; }
+.spot-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%); z-index: 0; }
+.spot-card:hover::before { opacity: 1; }
+.spot-card > * { position: relative; z-index: 1; }
+
+/* Inclinação 3D no hover: data-tilt (força opcional: data-tilt="8") */
+[data-tilt] { transform-style: preserve-3d; transition: transform .5s var(--ease); will-change: transform; }
+[data-tilt] .tilt-pop { transform: translateZ(40px); }
+
+/* Reflexo passando no hover: class="glare" */
+.glare { position: relative; overflow: hidden; }
+.glare::after { content: ""; position: absolute; inset: -50%; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); transform: translateX(-60%); transition: transform 1s var(--ease); }
+.glare:hover::after { transform: translateX(60%); }
+
+/* Foco: ao passar em um card, os outros desfocam: class="focus-group" no pai */
+.focus-group > * { transition: filter .4s var(--ease), opacity .4s, transform .4s var(--ease); }
+.focus-group:hover > *:not(:hover) { filter: blur(3px); opacity: .55; transform: scale(.98); }
+
+/* Fundo que desliza entre os cards no hover: class="hover-slide" no pai (o JS cria o destaque) */
+.hover-slide { position: relative; }
+.hover-slide__bg { position: absolute; z-index: 0; border-radius: var(--radius); background: var(--accent-soft); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), height .45s var(--ease), opacity .3s; pointer-events: none; }
+.hover-slide > :not(.hover-slide__bg) { position: relative; z-index: 1; }
+
+/* ---------------- BOTÕES ---------------- */
+.btn--shimmer { position: relative; overflow: hidden; }
+.btn--shimmer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-100%); animation: shimmer 2.8s ease-in-out infinite; }
+.btn--pulse { animation: pulse-ring 2.2s ease-out infinite; }
+.btn--magnetic { transition: transform .35s var(--ease); }
+.ripple-ink { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255,255,255,.45); animation: ink .6s ease-out forwards; pointer-events: none; }
+[data-ripple] { position: relative; overflow: hidden; }
+/* Borda em movimento (botão secundário de destaque) */
+.btn--moving { position: relative; background: var(--surface); color: var(--ink); isolation: isolate; }
+.btn--moving::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; z-index: -2; background: conic-gradient(from var(--ang), var(--accent), transparent 30%, transparent 70%, var(--accent-2)); animation: spin-ang 3s linear infinite; }
+.btn--moving::after { content: ""; position: absolute; inset: 1px; border-radius: inherit; z-index: -1; background: var(--surface); }
+
+/* ---------------- ROLAGEM ---------------- */
+
+/* Barra de progresso de leitura no topo: <div class="scroll-progress" aria-hidden="true"></div> */
+.scroll-progress { position: fixed; z-index: 80; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-grad); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+/* Cards que empilham ao rolar: <div class="stack"> com filhos .stack__card */
+.stack { display: grid; gap: 28px; }
+.stack__card { position: sticky; top: calc(110px + var(--i, 0) * 18px); transform-origin: top center; transition: transform .2s linear, filter .2s linear; box-shadow: 0 -20px 50px -30px rgba(0,0,0,.25); }
+
+/* Rolagem horizontal fixada: <section class="hscroll"><div class="hscroll__pin"><div class="hscroll__track">cards</div></div></section>
+   (o JS define a altura da seção e move a trilha) */
+.hscroll { position: relative; }
+.hscroll__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.hscroll__track { display: flex; gap: 22px; padding-inline: max(24px, (100vw - var(--container)) / 2); will-change: transform; }
+
+/* Texto fixo + imagens trocando ao rolar: .sticky-reveal (grade 2 colunas) */
+.sticky-reveal { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
+.sticky-reveal__media { position: sticky; top: 15vh; height: 70vh; border-radius: var(--radius-lg); overflow: hidden; }
+.sticky-reveal__media > * { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.sticky-reveal__media > .on { opacity: 1; transform: none; }
+.sticky-reveal__steps > * { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .4s; }
+.sticky-reveal__steps > .on { opacity: 1; }
+
+/* Imagem que "deita" e endireita ao rolar (mostrar sistema, app, projeto): data-scroll3d */
+[data-scroll3d] { transform: perspective(1200px) rotateX(var(--rx, 24deg)) scale(var(--sc, .92)); transform-origin: center bottom; transition: transform .1s linear; }
+
+/* Duas colunas rolando em sentidos opostos: data-parallax nos filhos (já existe no main.js) */
+
+/* ---------------- COMPONENTES ---------------- */
+
+/* Antes e depois arrastável */
+.compare { position: relative; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 16 / 10; user-select: none; touch-action: pan-y; --pos: 50%; }
+.compare > .photo, .compare > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+.compare__after { clip-path: inset(0 0 0 var(--pos)); }
+.compare__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; transform: translateX(-50%); z-index: 3; cursor: ew-resize; }
+.compare__handle::after { content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #111; font-size: 18px; box-shadow: 0 10px 30px -8px rgba(0,0,0,.4); }
+.compare__tag { position: absolute; z-index: 2; top: 16px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(0,0,0,.55); color: #fff; backdrop-filter: blur(6px); }
+.compare__tag--a { left: 16px; } .compare__tag--b { right: 16px; }
+.compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; margin: 0; }
+
+/* Galeria em acordeão (fotos que se expandem) */
+.accordion-gallery { display: flex; gap: 10px; height: clamp(320px, 52vh, 560px); }
+.accordion-gallery > * { position: relative; flex: 1; min-width: 0; border-radius: var(--radius); overflow: hidden; transition: flex .7s var(--ease); cursor: pointer; }
+.accordion-gallery > .photo { border-radius: var(--radius); }
+.accordion-gallery > *:hover, .accordion-gallery > .is-open { flex: 4; }
+.accordion-gallery__cap { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 16px; color: #fff; opacity: 0; transform: translateY(10px); transition: opacity .4s .15s, transform .5s var(--ease) .15s; }
+.accordion-gallery > *::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(0,0,0,.6), transparent 50%); opacity: 0; transition: opacity .4s; }
+.accordion-gallery > *:hover::before, .accordion-gallery > .is-open::before { opacity: 1; }
+.accordion-gallery > *:hover .accordion-gallery__cap, .accordion-gallery > .is-open .accordion-gallery__cap { opacity: 1; transform: none; }
+.accordion-gallery__cap strong { display: block; font-size: 20px; letter-spacing: -0.02em; }
+.accordion-gallery__cap span { font-size: 14px; opacity: .85; }
+
+/* Círculos orbitando (serviços, integrações, especialidades ao redor da marca) */
+.orbit { position: relative; width: min(460px, 100%); aspect-ratio: 1; margin-inline: auto; display: grid; place-items: center; }
+.orbit__center { width: 26%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--surface); box-shadow: 0 20px 50px -25px rgba(0,0,0,.4); z-index: 2; }
+.orbit__center img { width: 72%; }
+.orbit__ring { position: absolute; inset: var(--inset, 0); border-radius: 50%; border: 1px dashed var(--line); animation: spin 40s linear infinite; animation-duration: var(--dur, 40s); }
+.orbit__ring--rev { animation-direction: reverse; }
+.orbit__item { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(0,0,0,.35); font-size: 20px; transform: rotate(var(--a)) translate(calc(var(--r) * 1px)) rotate(calc(-1 * var(--a))); }
+.orbit__item > * { animation: spin 40s linear infinite reverse; animation-duration: var(--dur, 40s); }
+.orbit__ring--rev .orbit__item > * { animation-direction: normal; }
+
+/* Lista que vai recebendo notificações (agenda, pedidos, mensagens): data-anim-list */
+.anim-list { display: grid; gap: 10px; width: min(380px, 100%); }
+.anim-list > * { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: var(--glass); border: 1px solid var(--line); box-shadow: 0 14px 30px -20px rgba(0,0,0,.35); animation: list-in .6s var(--ease) both; }
+.anim-list > * i { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-style: normal; background: var(--accent-soft); color: var(--accent); }
+.anim-list strong { display: block; font-size: 14px; } .anim-list small { color: var(--muted); font-size: 12.5px; }
+
+/* Abas com indicador deslizante: <div class="tabs" data-tabs> botões + painéis */
+.tabs__bar { position: relative; display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.tabs__bar button { position: relative; z-index: 1; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; padding: 9px 18px; border-radius: 999px; cursor: pointer; color: var(--muted); transition: color .3s; }
+.tabs__bar button[aria-selected=true] { color: var(--accent-ink); }
+.tabs__ind { position: absolute; z-index: 0; top: 5px; bottom: 5px; border-radius: 999px; background: var(--accent-grad); transition: left .45s var(--ease), width .45s var(--ease); }
+.tabs__panel { animation: up .6s var(--ease) both; }
+.tabs__panel[hidden] { display: none; }
+
+/* Avatares sobrepostos ("+ de 300 clientes"): só com número real */
+.avatars { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.avatars__img { display: flex; }
+.avatars__img > * { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--bg); margin-left: -10px; background: var(--ph-1); object-fit: cover; }
+.avatars__img > *:first-child { margin-left: 0; }
+.avatars strong { color: var(--ink); }
+
+/* Moldura de navegador (mostrar site, sistema, painel) */
+.browser { border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); }
+.browser__bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.browser__bar i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; } .browser__bar i:nth-child(2) { background: #FEBC2E; } .browser__bar i:nth-child(3) { background: #28C840; }
+.browser__bar span { margin-left: 12px; flex: 1; max-width: 60%; padding: 5px 12px; border-radius: 8px; background: var(--bg); font-size: 12px; color: var(--muted); }
+.browser .photo { border-radius: 0; aspect-ratio: 16 / 9; }
+
+/* Vídeo em janela (miniatura com play → abre o vídeo): <button class="video-thumb" data-video="URL do embed"> */
+.video-thumb { position: relative; display: block; width: 100%; border: 0; padding: 0; cursor: pointer; border-radius: var(--radius-lg); overflow: hidden; background: none; }
+.video-thumb .photo { aspect-ratio: 16 / 9; border-radius: 0; }
+.video-thumb__play { position: absolute; z-index: 3; top: 50%; left: 50%; width: 84px; height: 84px; margin: -42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.25); backdrop-filter: blur(8px); transition: transform .4s var(--ease); }
+.video-thumb__play::before { content: ""; width: 62px; height: 62px; border-radius: 50%; position: absolute; background: #fff; }
+.video-thumb__play::after { content: ""; position: relative; margin-left: 5px; border-left: 18px solid var(--accent); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.video-thumb:hover .video-thumb__play { transform: scale(1.1); }
+.video-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,.8); animation: fade .3s both; }
+.video-modal iframe, .video-modal video { width: min(1000px, 100%); aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #000; animation: pop .5s var(--ease) both; }
+.video-modal button { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; font-size: 22px; cursor: pointer; }
+
+/* Menu que esconde ao descer e volta ao subir: <header class="nav" data-autohide> */
+.nav.is-hidden { transform: translate(-50%, -140%); }
+.nav { transition: transform .45s var(--ease); }
+
+/* ---------------- KEYFRAMES ---------------- */
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes aurora-text { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes aurora-a { to { transform: translate(30vw, 12vh) scale(1.15); } }
+@keyframes aurora-b { to { transform: translate(-25vw, -10vh) scale(.9); } }
+@keyframes retro { to { background-position: 0 60px; } }
+@keyframes rays { from { transform: translateX(-52%) rotate(-3deg); } to { transform: translateX(-48%) rotate(3deg); } }
+@keyframes ripple { 0%, 100% { transform: scale(1); } 50% { transform: scale(.93); } }
+@keyframes meteor { 0% { transform: rotate(215deg) translateX(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: rotate(215deg) translateX(-900px); opacity: 0; } }
+@keyframes spin-ang { to { --ang: 360deg; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0%, 30% { transform: translateX(-100%); } 70%, 100% { transform: translateX(100%); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 18px transparent; } }
+@keyframes ink { to { transform: scale(4); opacity: 0; } }
+@keyframes list-in { from { opacity: 0; transform: translateY(-14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------------- RESPONSIVO / ACESSIBILIDADE ---------------- */
+@media (max-width: 980px) {
+  .sticky-reveal { grid-template-columns: 1fr; }
+  .sticky-reveal__media { position: relative; top: 0; height: 52vh; }
+  .sticky-reveal__steps > * { min-height: auto; padding: 24px 0; opacity: 1; }
+  .accordion-gallery { flex-direction: column; height: auto; }
+  .accordion-gallery > * { flex: none; height: 110px; }
+  .accordion-gallery > *:hover, .accordion-gallery > .is-open { flex: none; height: 300px; }
+  .stack__card { top: calc(90px + var(--i, 0) * 12px); }
+}
+@media (hover: none) { .focus-group:hover > *:not(:hover) { filter: none; opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .split-w { opacity: 1; filter: none; transform: none; }
+  .text-reveal .tr-w { opacity: 1; }
+  [data-scroll3d] { transform: none; }
+  .rotate > span.is-wait { display: none; }
+}

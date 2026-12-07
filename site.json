@@ -1,0 +1,31 @@
+{
+  "nome": "Raízes Imóveis",
+  "nicho": "imobiliaria",
+  "cidade": "Cerquilho",
+  "uf": "SP",
+  "modelo": "corporativo",
+  "banner": "hero-g-aurora",
+  "tema": "claro",
+  "destaque": "underline",
+  "secoes": [
+    "faixa",
+    "servicos",
+    "como-funciona",
+    "diferenciais",
+    "contato",
+    "faq",
+    "cta"
+  ],
+  "efeitos": [
+    "bg-aurora",
+    "bg-dots",
+    "bg-grid",
+    "data-autohide",
+    "hover-slide",
+    "marquee"
+  ],
+  "accent": "#1F6B4F",
+  "fontes": "family=Manrope:wght@400;500;600;700;800",
+  "data": "2026-12-07",
+  "dominio": "https://raizes-imoveis.vercel.app"
+}
